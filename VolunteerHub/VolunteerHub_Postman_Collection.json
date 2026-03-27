@@ -1,0 +1,95 @@
+{
+    "info": {
+        "name": "VolunteerHub API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "Register",
+                    "request": {
+                        "method": "POST",
+                        "url": "http://localhost:8080/api/auth/register",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"123456\",\n  \"role\": \"VOLUNTEER\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Login",
+                    "request": {
+                        "method": "POST",
+                        "url": "http://localhost:8080/api/auth/login",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"123456\",\n  \"role\": \"VOLUNTEER\"\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Events",
+            "item": [
+                {
+                    "name": "Create Event",
+                    "request": {
+                        "method": "POST",
+                        "url": "http://localhost:8080/api/events",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"Community Cleanup\",\n  \"description\": \"Helping clean the local park.\",\n  \"location\": \"Central Park\",\n  \"date\": \"2023-10-27T10:00:00\",\n  \"requiredVolunteers\": 10\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Get Approved Events",
+                    "request": {
+                        "method": "GET",
+                        "url": "http://localhost:8080/api/events"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Admin",
+            "item": [
+                {
+                    "name": "Get Pending Events",
+                    "request": {
+                        "method": "GET",
+                        "url": "http://localhost:8080/api/admin/events/pending",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "Approve Event",
+                    "request": {
+                        "method": "PUT",
+                        "url": "http://localhost:8080/api/admin/events/{{id}}/approve",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}
